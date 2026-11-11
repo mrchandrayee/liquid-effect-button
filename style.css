@@ -1,0 +1,58 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a2e;
+}
+
+.liquid-btn {
+  position: relative;
+  padding: 18px 52px;
+  font-size: 1rem;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #fff;
+  border: 2px solid #00d4ff;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+.liquid-btn:hover {
+  color: #000;
+}
+
+.liquid {
+  position: absolute;
+  bottom: 0px;
+  left: 100px;
+  width: 200px;
+  height: 200px;
+  background: #00d4ff;
+  border-radius: 40%;
+  transform: translateX(-50%) rotate(0deg);
+  transition: top 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  animation: spin 6s linear infinite;
+  z-index: -1;
+  opacity: 0.9;
+}
+
+.liquid-btn:hover .liquid {
+  top: -20px;
+}
+
+.liquid-btn:active .liquid {
+  top: 10px;
+}
+
+@keyframes spin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
